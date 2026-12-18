@@ -1,0 +1,79 @@
+{
+  "name": "@agentvisa.net/sdk",
+  "version": "0.5.1",
+  "description": "Observe machine traffic on your Node server, then optionally require human approval for selected actions.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentvisa-observe": "./observe-cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      }
+    },
+    "./observe": {
+      "node": {
+        "types": "./observe.d.ts",
+        "default": "./observe.mjs"
+      }
+    },
+    "./observe/browser": {
+      "types": "./observe-browser.d.ts",
+      "default": "./observe-browser.mjs"
+    },
+    "./http": {
+      "node": {
+        "types": "./http.d.ts",
+        "default": "./http.mjs"
+      }
+    }
+  },
+  "files": [
+    "LICENSE",
+    "index.js",
+    "index.d.ts",
+    "http.mjs",
+    "http.d.ts",
+    "observe.mjs",
+    "observe.d.ts",
+    "observe-store.mjs",
+    "observe-signals.mjs",
+    "observe-networks.mjs",
+    "observe-signatures.mjs",
+    "observe-headers.mjs",
+    "observe-browser.mjs",
+    "observe-browser.d.ts",
+    "observe-report.mjs",
+    "observe.html",
+    "observe-dashboard.mjs",
+    "observe-cli.mjs",
+    "observe-logs.mjs",
+    "observe-resources.mjs",
+    "observe.woff2",
+    "OFL-PlusJakartaSans.txt",
+    "observe.css",
+    "OBSERVE.md",
+    "wire.mjs",
+    "json.mjs",
+    "boundary.mjs",
+    "execution.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "build:browser": "node scripts/build-observe-browser.mjs"
+  },
+  "dependencies": {
+    "canonicalize": "2.1.0",
+    "zod": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

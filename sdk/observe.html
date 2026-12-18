@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#102e29">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Observe | AgentVisa</title>
+  <link rel="stylesheet" href="/_observe/dashboard.css">
+  <script type="module" src="/_observe/dashboard.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14Q20-9 38 14Q20 37 2 14Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="14" r="7" fill="currentColor"/><circle cx="22.5" cy="11" r="2" fill="#102e29"/></svg>Observe</div>
+    <nav aria-label="Dashboard">
+      <button data-view="traffic" aria-current="page">Traffic</button>
+      <button data-view="journeys">Journeys</button>
+      <button data-view="coverage">Coverage</button>
+    </nav>
+    <div class="merchant"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="site"></span></div>
+  </div></header>
+  <main class="wrap">
+    <div id="offline"></div>
+    <div class="intro">
+      <div><h1>Traffic overview</h1>
+        <div class="health"><span id="health">Connecting to Observe</span><span id="latest"></span></div>
+      </div>
+      <div class="tools" hidden>
+        <select id="period" aria-label="Time range">
+          <option value="1">Today</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="all">All retained</option>
+          <option value="custom">Custom dates</option>
+        </select>
+        <button id="toggle" aria-controls="filters" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5m4 0h9M3 16h10m4 0h4"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg><span>Filters</span></button>
+        <button id="refresh" aria-label="Refresh" title="Refresh"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button>
+        <button id="export" aria-label="Export filtered requests as CSV" title="Export filtered requests as CSV" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Export CSV</span></button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <noscript>Enable JavaScript in this staff browser to read the report.</noscript>
+    <div id="setup" hidden>
+      <div><strong>Setup test</strong> &middot; Excluded from traffic
+        <p id="test-result" role="status"></p>
+      </div>
+      <button id="test">Run setup test</button>
+    </div>
+    <form id="filters" hidden>
+      <label>From (UTC)<input type="date" name="from"></label>
+      <label>Through (UTC)<input type="date" name="until"></label>
+      <label>Automation evidence<select name="machine"></select></label>
+      <label>Purpose<select name="purpose"></select></label>
+      <label>Service<select name="service"></select></label>
+      <label>Destination (inferred)<select name="destination"></select></label>
+      <label>Resource<select name="resource"></select></label>
+      <label>Route template<select name="route"></select></label>
+      <label>Source<select name="source"></select></label>
+      <label>Actor<select name="actor"></select></label>
+      <label>Confidence<select name="confidence"></select></label>
+      <label>Action<select name="action"></select></label>
+      <label id="auto" hidden><input type="checkbox"> Refresh every 30s</label>
+      <button type="reset">Reset</button>
+    </form>
+    <div id="active"></div>
+    <div id="report" aria-busy="true"></div>
+    <footer><span>AgentVisa Observe &nbsp; / &nbsp; Times in UTC</span></footer>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <h2 id="detail-title"></h2>
+    <p id="explanation"></p>
+    <div id="evidence"></div>
+    <button id="more">Show more events</button>
+  </dialog>
+</body>
+</html>
