@@ -5,6 +5,16 @@ See which requests to your site show signs of automation and what happened next.
 You can also use the same Node.js package to ask for human approval before
 your server reserves stock. That feature requires a Hosted Gate pilot.
 
+## Hand this to your coding agent
+
+In the application repository, paste:
+
+```
+Read https://raw.githubusercontent.com/danielabrahamx/agentvisa/main/PROMPT.md and carry it out in this application. Stop when every completion check in that file passes.
+```
+
+The full instructions are in [PROMPT.md](PROMPT.md). The agent installs `@agentvisa.net/sdk@0.5.1` on a long-running Node server, or tells you how to open an access log when the app cannot run that server.
+
 ## Try Observe without installing anything
 
 1. Download this repository as a ZIP and extract it. Open **Observe.html** in
